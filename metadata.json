@@ -1,0 +1,6 @@
+{
+  "name": "Coconut Traders",
+  "description": "Manage farmer coconut agreements, advances, cutting stock, bills, PDF/PNG sharing, and local backups with English and Kannada support.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,1892 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#06452d">
+<title>Coconut Traders – Shindogi</title>
+<style data-stitch-css-vh="07b22af12d375df9===
+:root {
+  --green: #087447;
+  --green-dark: #043c2a;
+  --green-mid: #0b8050;
+  --light: #edf5ef;
+  --ink: #173629;
+  --muted: #5d7066;
+  --border: #dce8df;
+  --bg: #f2f8f4;
+  --card: #ffffff;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.45 system-ui, -apple-system, &#34;Segoe UI&#34;, Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.hidden { display: none !important; }
+
+/* Header &amp; Hero */
+.top {
+  background: radial-gradient(circle at 88% 20%, #2fa96d55 0 15%, transparent 34%),
+              linear-gradient(135deg, var(--green-dark), #08794a 65%, #0b6943);
+  color: #fff;
+  padding: 16px 16px 0;
+  border-radius: 0 0 26px 26px;
+  box-shadow: 0 10px 26px #06452d26;
+  position: relative;
+  overflow: hidden;
+}
+.top::after {
+  content: &#39;🌿&#39;;
+  position: absolute;
+  right: 6px;
+  top: 76px;
+  font-size: 96px;
+  opacity: .14;
+  pointer-events: none;
+}
+.appbar {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  position: relative;
+  z-index: 2;
+}
+.appmark {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: #ffffff22;
+  border: 1px solid #ffffff3d;
+  display: grid;
+  place-items: center;
+  font-size: 24px;
+  flex-shrink: 0;
+}
+.appbrand { flex: 1; min-width: 0; }
+.appbrand h1 {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: .2px;
+  color: #fff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.appbrand p {
+  margin: 2px 0 0;
+  color: #dcfce8;
+  font-size: 11px;
+  letter-spacing: .8px;
+}
+.top-actions {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+}
+.bell-wrap { position: relative; z-index: 5; }
+.bell {
+  width: 38px;
+  height: 38px;
+  border: 1px solid #ffffff35;
+  border-radius: 12px;
+  background: #ffffff1a;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-size: 18px;
+  cursor: pointer;
+  position: relative;
+}
+.bell-count {
+  position: absolute;
+  right: -5px;
+  top: -5px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 10px;
+  background: #e53935;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 800;
+  display: none;
+  place-items: center;
+  border: 2px solid #075b3b;
+}
+.bell-count.show { display: grid; }
+.notification-pop {
+  position: absolute;
+  right: 0;
+  top: 46px;
+  width: min(310px, calc(100vw - 32px));
+  background: #fff;
+  color: var(--ink);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: 0 14px 35px #001c1240;
+  padding: 13px;
+  display: none;
+  max-height: 65vh;
+  overflow: auto;
+}
+.notification-pop.open { display: block; }
+.notification-pop h3 { margin: 0 0 9px; font-size: 15px; }
+.notification-item { padding: 10px 0; border-top: 1px solid #edf1ed; }
+.notification-item b { display: block; font-size: 13px; }
+.notification-item small { display: block; color: var(--muted); font-size: 11px; margin-top: 3px; }
+.notification-empty { padding: 10px 4px; color: var(--muted); font-size: 12px; }
+.notification-enable { width: 100%; margin: 8px 0 0; font-size: 12px; padding: 9px; }
+
+.hero {
+  margin: 15px -16px 0;
+  padding: 18px 20px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(110deg, #e5fff0 0%, #e9f7ff 60%, #f8ffe8 100%);
+  border-radius: 20px 20px 0 0;
+  color: var(--ink);
+  position: relative;
+  z-index: 1;
+}
+.hero-copy { display: flex; flex-direction: column; gap: 2px; }
+.hero-copy span { font-size: 13px; color: #486454; font-weight: 600; }
+.hero-copy strong { font-size: 21px; font-weight: 850; color: #0f3625; }
+.hero-copy small { font-size: 11px; color: var(--muted); margin-top: 2px; }
+.hero-coconut { font-size: 56px; filter: drop-shadow(0 5px 7px #16452b20); line-height: 1; }
+
+/* Main Container */
+.wrap {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 14px 12px 92px;
+}
+
+/* Stats Grid */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0 0 16px;
+}
+@media (min-width: 520px) {
+  .stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+.stat {
+  background: #ffffff;
+  border: 1px solid #dce8df;
+  color: var(--ink);
+  border-radius: 16px;
+  padding: 13px 12px;
+  min-height: 90px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-shadow: 0 4px 14px #06452d0a;
+  position: relative;
+}
+.stat:nth-child(4) {
+  background: linear-gradient(135deg, #06452d, #087447);
+  border-color: #06452d;
+  color: #fff;
+}
+.stat-icon {
+  background: #e9f5ed;
+  color: #087447;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+  font-weight: 800;
+  margin-bottom: 7px;
+}
+.stat:nth-child(4) .stat-icon {
+  background: #ffffff22;
+  color: #f6d57a;
+}
+.stat small { color: var(--muted); font-size: 11px; font-weight: 600; }
+.stat strong { color: #0f3625; font-size: 19px; font-weight: 800; margin-top: 2px; overflow-wrap: anywhere; }
+.stat:nth-child(4) small { color: #d8f5e4; }
+.stat:nth-child(4) strong { color: #fff; }
+
+/* Section Headings */
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin: 16px 2px 10px;
+}
+.eyebrow {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+  color: #8a7339;
+  text-transform: uppercase;
+}
+.section-heading h2 {
+  font-size: 17px;
+  margin: 3px 0 0;
+  color: #123d2c;
+  font-weight: 800;
+}
+.section-heading span { font-size: 11px; color: var(--muted); }
+
+/* Quick Action Tiles */
+.menu {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+  margin: 0 0 16px;
+}
+@media (max-width: 350px) {
+  .menu { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.tile {
+  background: #ffffff;
+  border: 1px solid #dce8df;
+  box-shadow: 0 4px 12px #06452d08;
+  color: #143828;
+  min-height: 92px;
+  padding: 11px 8px;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 7px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.25;
+  cursor: pointer;
+  transition: transform .14s ease, border-color .14s ease;
+}
+.tile:active { transform: scale(.97); border-color: #087447; }
+.tile span {
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  background: linear-gradient(135deg, #ecf7f0, #f9f3e3);
+  color: #087447;
+  border: 1px solid #dce8df;
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+}
+
+/* Panels &amp; Page Grid */
+.panel {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 15px;
+  margin: 12px 0;
+  box-shadow: 0 6px 18px #1736290a;
+}
+.panel h2 { font-size: 17px; font-weight: 800; margin: 0 0 10px; color: #123d2c; }
+.panel h3 { font-size: 15px; font-weight: 750; margin: 14px 0 8px; color: #173629; }
+
+.page-head {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin: 4px 0 12px;
+  padding: 14px 16px;
+  border-radius: 18px;
+  background: linear-gradient(120deg, #06452d, var(--green-mid));
+  color: #fff;
+  box-shadow: 0 8px 20px #06452d20;
+}
+.page-head .ico {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: #ffffff22;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+.page-head h2 { margin: 0; font-size: 18px; color: #fff; }
+.page-head p { margin: 2px 0 0; font-size: 11px; color: #d9f4e4; }
+
+.page-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+@media (min-width: 520px) {
+  .page-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.page-shortcut {
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  background: linear-gradient(145deg, #fff, #eff9f1);
+  padding: 13px;
+  text-align: left;
+  font-weight: 750;
+  font-size: 12px;
+  color: #17432e;
+  box-shadow: 0 4px 12px #17362908;
+  cursor: pointer;
+}
+.page-shortcut span { display: block; font-size: 21px; margin-bottom: 6px; }
+
+/* Activity */
+.activity-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.activity-head h2 { margin: 2px 0 0; }
+.activity-link {
+  border: 0;
+  background: transparent;
+  color: var(--green);
+  font-weight: 800;
+  font-size: 12px;
+  cursor: pointer;
+}
+.activity-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  border-top: 1px solid #eaf0eb;
+}
+.activity-symbol {
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  background: #e0f8e9;
+  font-size: 17px;
+}
+.activity-copy { min-width: 0; flex: 1; }
+.activity-copy b { display: block; font-size: 13px; }
+.activity-copy small { display: block; color: var(--muted); font-size: 11px; margin-top: 2px; }
+.activity-date {
+  font-size: 10px;
+  color: var(--green);
+  background: #e1f8e9;
+  padding: 5px 8px;
+  border-radius: 16px;
+  white-space: nowrap;
+  font-weight: 700;
+}
+
+/* Forms &amp; Controls */
+.field { margin: 10px 0; }
+.field label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 5px; color: #204232; }
+.field input, .field select, .field textarea {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid #c8d9cd;
+  border-radius: 11px;
+  font: inherit;
+  background: #fff;
+  color: #173322;
+}
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.btn {
+  border: 0;
+  border-radius: 11px;
+  padding: 11px 14px;
+  background: linear-gradient(135deg, var(--green), #0b9660);
+  color: #fff;
+  font-weight: 700;
+  font-size: 13px;
+  margin: 4px 4px 4px 0;
+  cursor: pointer;
+  box-shadow: 0 3px 8px #075b3b18;
+}
+.btn.alt {
+  background: linear-gradient(135deg, #e5f8eb, #d7edff);
+  color: #075b3b;
+  box-shadow: none;
+}
+.btn.red { background: #b42318; color: #fff; }
+.row {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: center;
+  border-bottom: 1px solid #edf1ed;
+  padding: 11px 0;
+}
+.row:last-child { border: 0; }
+.muted { color: var(--muted); font-size: 12px; }
+.small { font-size: 12px; }
+.amount { font-weight: 800; color: #123d2c; }
+.actions { display: flex; flex-wrap: wrap; margin-top: 6px; }
+.pill {
+  background: #dff8e7;
+  color: var(--green);
+  border-radius: 20px;
+  padding: 4px 9px;
+  font-size: 11px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.notice {
+  background: linear-gradient(110deg, #fff4ce, #ffebad);
+  border: 1px solid #f0d47b;
+  padding: 10px 12px;
+  border-radius: 12px;
+  margin: 10px 0;
+  font-size: 13px;
+}
+.empty { color: var(--muted); text-align: center; padding: 16px; font-size: 13px; }
+
+/* Clean 5-Tab Fixed Bottom Navigation */
+.nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 40;
+  background: linear-gradient(110deg, var(--green-dark), #08623e);
+  border-top: 1px solid #ffffff24;
+  box-shadow: 0 -6px 20px #063d2a24;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
+  padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
+}
+.nav button {
+  border: 0;
+  background: none;
+  color: #d8f5e4;
+  font-weight: 650;
+  padding: 7px 4px;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  font-size: 10px;
+  cursor: pointer;
+}
+.nav button .ni { font-size: 17px; line-height: 1.1; display: grid; place-items: center; }
+.nav button.active {
+  background: linear-gradient(135deg, #0c9a4f, var(--green));
+  color: #fff;
+  box-shadow: 0 3px 10px #001e1328;
+}
+.svg-i { width: 19px; height: 19px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; display: block; }
+.svg-i.sm { width: 15px; height: 15px; }
+.svg-i.lg { width: 46px; height: 46px; }
+">
+:root {
+  --green: #087447;
+  --green-dark: #043c2a;
+  --green-mid: #0b8050;
+  --light: #edf5ef;
+  --ink: #173629;
+  --muted: #5d7066;
+  --border: #dce8df;
+  --bg: #f2f8f4;
+  --card: #ffffff;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.hidden { display: none !important; }
+
+/* Header & Hero */
+.top {
+  background: radial-gradient(circle at 88% 20%, #2fa96d55 0 15%, transparent 34%),
+              linear-gradient(135deg, var(--green-dark), #08794a 65%, #0b6943);
+  color: #fff;
+  padding: 16px 16px 0;
+  border-radius: 0 0 26px 26px;
+  box-shadow: 0 10px 26px #06452d26;
+  position: relative;
+  overflow: hidden;
+}
+.top::after {
+  content: '🌿';
+  position: absolute;
+  right: 6px;
+  top: 76px;
+  font-size: 96px;
+  opacity: .14;
+  pointer-events: none;
+}
+.appbar {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  position: relative;
+  z-index: 2;
+}
+.appmark {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: #ffffff22;
+  border: 1px solid #ffffff3d;
+  display: grid;
+  place-items: center;
+  font-size: 24px;
+  flex-shrink: 0;
+}
+.appbrand { flex: 1; min-width: 0; }
+.appbrand h1 {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: .2px;
+  color: #fff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.appbrand p {
+  margin: 2px 0 0;
+  color: #dcfce8;
+  font-size: 11px;
+  letter-spacing: .8px;
+}
+.top-actions {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+}
+.bell-wrap { position: relative; z-index: 5; }
+.bell {
+  width: 38px;
+  height: 38px;
+  border: 1px solid #ffffff35;
+  border-radius: 12px;
+  background: #ffffff1a;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-size: 18px;
+  cursor: pointer;
+  position: relative;
+}
+.bell-count {
+  position: absolute;
+  right: -5px;
+  top: -5px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 10px;
+  background: #e53935;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 800;
+  display: none;
+  place-items: center;
+  border: 2px solid #075b3b;
+}
+.bell-count.show { display: grid; }
+.notification-pop {
+  position: absolute;
+  right: 0;
+  top: 46px;
+  width: min(310px, calc(100vw - 32px));
+  background: #fff;
+  color: var(--ink);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: 0 14px 35px #001c1240;
+  padding: 13px;
+  display: none;
+  max-height: 574px;
+  overflow: auto;
+}
+.notification-pop.open { display: block; }
+.notification-pop h3 { margin: 0 0 9px; font-size: 15px; }
+.notification-item { padding: 10px 0; border-top: 1px solid #edf1ed; }
+.notification-item b { display: block; font-size: 13px; }
+.notification-item small { display: block; color: var(--muted); font-size: 11px; margin-top: 3px; }
+.notification-empty { padding: 10px 4px; color: var(--muted); font-size: 12px; }
+.notification-enable { width: 100%; margin: 8px 0 0; font-size: 12px; padding: 9px; }
+
+.hero {
+  margin: 15px -16px 0;
+  padding: 18px 20px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(110deg, #e5fff0 0%, #e9f7ff 60%, #f8ffe8 100%);
+  border-radius: 20px 20px 0 0;
+  color: var(--ink);
+  position: relative;
+  z-index: 1;
+}
+.hero-copy { display: flex; flex-direction: column; gap: 2px; }
+.hero-copy span { font-size: 13px; color: #486454; font-weight: 600; }
+.hero-copy strong { font-size: 21px; font-weight: 850; color: #0f3625; }
+.hero-copy small { font-size: 11px; color: var(--muted); margin-top: 2px; }
+.hero-coconut { font-size: 56px; filter: drop-shadow(0 5px 7px #16452b20); line-height: 1; }
+
+/* Main Container */
+.wrap {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 14px 12px 92px;
+}
+
+/* Stats Grid */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0 0 16px;
+}
+@media (min-width: 520px) {
+  .stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+.stat {
+  background: #ffffff;
+  border: 1px solid #dce8df;
+  color: var(--ink);
+  border-radius: 16px;
+  padding: 13px 12px;
+  min-height: 90px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-shadow: 0 4px 14px #06452d0a;
+  position: relative;
+}
+.stat:nth-child(4) {
+  background: linear-gradient(135deg, #06452d, #087447);
+  border-color: #06452d;
+  color: #fff;
+}
+.stat-icon {
+  background: #e9f5ed;
+  color: #087447;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+  font-weight: 800;
+  margin-bottom: 7px;
+}
+.stat:nth-child(4) .stat-icon {
+  background: #ffffff22;
+  color: #f6d57a;
+}
+.stat small { color: var(--muted); font-size: 11px; font-weight: 600; }
+.stat strong { color: #0f3625; font-size: 19px; font-weight: 800; margin-top: 2px; overflow-wrap: anywhere; }
+.stat:nth-child(4) small { color: #d8f5e4; }
+.stat:nth-child(4) strong { color: #fff; }
+
+/* Section Headings */
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin: 16px 2px 10px;
+}
+.eyebrow {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+  color: #8a7339;
+  text-transform: uppercase;
+}
+.section-heading h2 {
+  font-size: 17px;
+  margin: 3px 0 0;
+  color: #123d2c;
+  font-weight: 800;
+}
+.section-heading span { font-size: 11px; color: var(--muted); }
+
+/* Quick Action Tiles */
+.menu {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+  margin: 0 0 16px;
+}
+@media (max-width: 350px) {
+  .menu { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.tile {
+  background: #ffffff;
+  border: 1px solid #dce8df;
+  box-shadow: 0 4px 12px #06452d08;
+  color: #143828;
+  min-height: 92px;
+  padding: 11px 8px;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 7px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.25;
+  cursor: pointer;
+  transition: transform .14s ease, border-color .14s ease;
+}
+.tile:active { transform: scale(.97); border-color: #087447; }
+.tile span {
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  background: linear-gradient(135deg, #ecf7f0, #f9f3e3);
+  color: #087447;
+  border: 1px solid #dce8df;
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+}
+
+/* Panels & Page Grid */
+.panel {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 15px;
+  margin: 12px 0;
+  box-shadow: 0 6px 18px #1736290a;
+}
+.panel h2 { font-size: 17px; font-weight: 800; margin: 0 0 10px; color: #123d2c; }
+.panel h3 { font-size: 15px; font-weight: 750; margin: 14px 0 8px; color: #173629; }
+
+.page-head {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin: 4px 0 12px;
+  padding: 14px 16px;
+  border-radius: 18px;
+  background: linear-gradient(120deg, #06452d, var(--green-mid));
+  color: #fff;
+  box-shadow: 0 8px 20px #06452d20;
+}
+.page-head .ico {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: #ffffff22;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+.page-head h2 { margin: 0; font-size: 18px; color: #fff; }
+.page-head p { margin: 2px 0 0; font-size: 11px; color: #d9f4e4; }
+
+.page-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+@media (min-width: 520px) {
+  .page-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.page-shortcut {
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  background: linear-gradient(145deg, #fff, #eff9f1);
+  padding: 13px;
+  text-align: left;
+  font-weight: 750;
+  font-size: 12px;
+  color: #17432e;
+  box-shadow: 0 4px 12px #17362908;
+  cursor: pointer;
+}
+.page-shortcut span { display: block; font-size: 21px; margin-bottom: 6px; }
+
+/* Activity */
+.activity-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.activity-head h2 { margin: 2px 0 0; }
+.activity-link {
+  border: 0;
+  background: transparent;
+  color: var(--green);
+  font-weight: 800;
+  font-size: 12px;
+  cursor: pointer;
+}
+.activity-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  border-top: 1px solid #eaf0eb;
+}
+.activity-symbol {
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  background: #e0f8e9;
+  font-size: 17px;
+}
+.activity-copy { min-width: 0; flex: 1; }
+.activity-copy b { display: block; font-size: 13px; }
+.activity-copy small { display: block; color: var(--muted); font-size: 11px; margin-top: 2px; }
+.activity-date {
+  font-size: 10px;
+  color: var(--green);
+  background: #e1f8e9;
+  padding: 5px 8px;
+  border-radius: 16px;
+  white-space: nowrap;
+  font-weight: 700;
+}
+
+/* Forms & Controls */
+.field { margin: 10px 0; }
+.field label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 5px; color: #204232; }
+.field input, .field select, .field textarea {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid #c8d9cd;
+  border-radius: 11px;
+  font: inherit;
+  background: #fff;
+  color: #173322;
+}
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.btn {
+  border: 0;
+  border-radius: 11px;
+  padding: 11px 14px;
+  background: linear-gradient(135deg, var(--green), #0b9660);
+  color: #fff;
+  font-weight: 700;
+  font-size: 13px;
+  margin: 4px 4px 4px 0;
+  cursor: pointer;
+  box-shadow: 0 3px 8px #075b3b18;
+}
+.btn.alt {
+  background: linear-gradient(135deg, #e5f8eb, #d7edff);
+  color: #075b3b;
+  box-shadow: none;
+}
+.btn.red { background: #b42318; color: #fff; }
+.row {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: center;
+  border-bottom: 1px solid #edf1ed;
+  padding: 11px 0;
+}
+.row:last-child { border: 0; }
+.muted { color: var(--muted); font-size: 12px; }
+.small { font-size: 12px; }
+.amount { font-weight: 800; color: #123d2c; }
+.actions { display: flex; flex-wrap: wrap; margin-top: 6px; }
+.pill {
+  background: #dff8e7;
+  color: var(--green);
+  border-radius: 20px;
+  padding: 4px 9px;
+  font-size: 11px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.notice {
+  background: linear-gradient(110deg, #fff4ce, #ffebad);
+  border: 1px solid #f0d47b;
+  padding: 10px 12px;
+  border-radius: 12px;
+  margin: 10px 0;
+  font-size: 13px;
+}
+.empty { color: var(--muted); text-align: center; padding: 16px; font-size: 13px; }
+
+/* Clean 5-Tab Fixed Bottom Navigation */
+.nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 40;
+  background: linear-gradient(110deg, var(--green-dark), #08623e);
+  border-top: 1px solid #ffffff24;
+  box-shadow: 0 -6px 20px #063d2a24;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
+  padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
+}
+.nav button {
+  border: 0;
+  background: none;
+  color: #d8f5e4;
+  font-weight: 650;
+  padding: 7px 4px;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  font-size: 10px;
+  cursor: pointer;
+}
+.nav button .ni { font-size: 17px; line-height: 1.1; display: grid; place-items: center; }
+.nav button.active {
+  background: linear-gradient(135deg, #0c9a4f, var(--green));
+  color: #fff;
+  box-shadow: 0 3px 10px #001e1328;
+}
+.svg-i { width: 19px; height: 19px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; display: block; }
+.svg-i.sm { width: 15px; height: 15px; }
+.svg-i.lg { width: 46px; height: 46px; }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="appbar">
+    <div class="appmark" aria-hidden="true">
+      <svg class="svg-i" style="width:24px;height:24px" viewBox="0 0 24 24"><path d="M12 22v-9"></path><path d="M12 13c-3-4-7-4-9-2 3 0 6 1 9 2z"></path><path d="M12 13c3-4 7-4 9-2-3 0-6 1-9 2z"></path><path d="M12 13c-2-5-5-8-8-8 3 2 6 5 8 8z"></path><path d="M12 13c2-5 5-8 8-8-3 2-6 5-8 8z"></path></svg>
+    </div>
+    <div class="appbrand">
+      <h1 id="hdrBusinessName">Coconut Traders</h1>
+      <p id="hdrAddress">⌖ Shindogi</p>
+    </div>
+    <div class="top-actions">
+      <button class="bell" type="button" aria-label="Business profile" onclick="show(&#39;businessProfile&#39;)">
+        <svg class="svg-i" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+      </button>
+      <button class="bell" type="button" aria-label="Settings" onclick="show(&#39;settings&#39;)">
+        <svg class="svg-i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+      </button>
+      <div class="bell-wrap">
+        <button class="bell" type="button" aria-label="Agreement notifications" aria-expanded="false" onclick="toggleNotifications()">
+          <svg class="svg-i" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+          <span id="bellCount" class="bell-count"></span>
+        </button>
+        <div id="notificationPop" class="notification-pop" aria-live="polite">
+          <h3>Agreement Reminders</h3>
+          <div id="notificationItems" class="notification-empty">No agreements expiring in the next 15 days.</div>
+          <button class="btn alt notification-enable" type="button" onclick="enableExpiryNotifications()">Enable Phone Notifications</button>
+          <span id="notificationStatus" class="muted small" style="display:block;margin-top:5px"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="hero">
+    <div class="hero-copy">
+      <span data-i18n="welcomeBack">Welcome back,</span>
+      <strong id="hdrOwnerName">Coconut Trader</strong>
+      <small data-i18n="bizMgmt">Business Management</small>
+    </div>
+    <div class="hero-coconut" aria-hidden="true">
+      <svg class="svg-i lg" style="color:#087447" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8" fill="#08744718"></circle><path d="M12 5V2"></path><path d="M9 6c1-2 5-2 6 0"></path><circle cx="10" cy="11" r="1" fill="#087447"></circle><circle cx="14" cy="11" r="1" fill="#087447"></circle><circle cx="12" cy="14" r="1" fill="#087447"></circle></svg>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- HOME -->
+<section id="home">
+  <div class="stats">
+    <div class="stat"><div class="stat-icon"><svg class="svg-i sm" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg></div><small data-i18n="statAgreements">Agreements</small><strong id="sAgreements">0</strong></div>
+    <div class="stat"><div class="stat-icon"><svg class="svg-i sm" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg></div><small data-i18n="statFarmers">Farmers</small><strong id="sFarmers">0</strong></div>
+    <div class="stat"><div class="stat-icon"><svg class="svg-i sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"></circle><circle cx="10" cy="10" r="1" fill="currentColor"></circle><circle cx="14" cy="10" r="1" fill="currentColor"></circle></svg></div><small data-i18n="statCoconuts">Total Coconuts</small><strong id="sCoconuts">0</strong></div>
+    <div class="stat"><div class="stat-icon">₹</div><small data-i18n="statAdvance">Total Advance</small><strong id="sAdvance">₹0</strong></div>
+  </div>
+
+  <div class="section-heading">
+    <div><div class="eyebrow">WORKSPACE</div><h2 data-i18n="quickActions">Quick Actions</h2></div>
+    <button class="activity-link" type="button" onclick="show(&#39;moreTools&#39;)" data-i18n="allTools">All Tools →</button>
+  </div>
+  <div class="menu">
+    <button class="tile" onclick="show(&#39;agreements&#39;)"><span><svg class="svg-i" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg></span><div data-i18n="tileAgreements">Agreements</div></button>
+    <button class="tile" onclick="show(&#39;advance&#39;)"><span><svg class="svg-i" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"></rect><circle cx="12" cy="12" r="2"></circle></svg></span><div data-i18n="tileAdvance">Advance &amp; Cutting</div></button>
+    <button class="tile" onclick="show(&#39;labour&#39;)"><span><svg class="svg-i" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg></span><div data-i18n="tileLabourAdv">Labour Advance</div></button>
+    <button class="tile" onclick="show(&#39;farmerSearch&#39;)"><span><svg class="svg-i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></span><div data-i18n="tileSearch">Farmer Search</div></button>
+    <button class="tile" onclick="show(&#39;stock&#39;)"><span><svg class="svg-i" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path></svg></span><div data-i18n="tileStock">Coconut Stock</div></button>
+    <button class="tile" onclick="show(&#39;reports&#39;)"><span><svg class="svg-i" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg></span><div data-i18n="tileSummary">Account Summary</div></button>
+  </div>
+
+  <div class="panel">
+    <div class="activity-head">
+      <div><div class="eyebrow">LATEST UPDATES</div><h2 data-i18n="recentActivity">Recent Activity</h2></div>
+      <button class="activity-link" onclick="show(&#39;recentAgreements&#39;)" data-i18n="viewAll">View All →</button>
+    </div>
+    <div id="recentActivity" class="empty">No recent activity yet.</div>
+  </div>
+</section>
+
+<!-- MORE TOOLS HUB -->
+<section id="moreTools" class="hidden">
+  <div class="page-head"><div class="ico">🧰</div><div><h2 data-i18n="allToolsTitle">All Tools &amp; Settings</h2><p>Quick access to every section</p></div></div>
+  <div class="panel">
+    <div class="page-grid">
+      <button class="page-shortcut" type="button" onclick="show(&#39;farmer&#39;)"><span>🌴</span>Farmer Advance</button>
+      <button class="page-shortcut" type="button" onclick="show(&#39;paymentHistory&#39;)"><span>🧾</span>Payment History</button>
+      <button class="page-shortcut" type="button" onclick="show(&#39;businessProfile&#39;)"><span>👤</span>Business Profile</button>
+      <button class="page-shortcut" type="button" onclick="show(&#39;lists&#39;)"><span>🗂️</span>Separate Lists</button>
+      <button class="page-shortcut" type="button" onclick="show(&#39;recentAgreements&#39;)"><span>📊</span>Recent Agreements</button>
+      <button class="page-shortcut" type="button" onclick="show(&#39;documentGallery&#39;)"><span>🗃️</span>Document Gallery</button>
+      <button class="page-shortcut" type="button" onclick="show(&#39;dataExport&#39;)"><span>📤</span>Data Export (CSV/PDF)</button>
+      <button class="page-shortcut" type="button" onclick="show(&#39;backup&#39;)"><span>☁️</span>Automatic Backup</button>
+      <button class="page-shortcut" type="button" onclick="show(&#39;deleted&#39;)"><span>🗑️</span>Deleted Records</button>
+      <button class="page-shortcut" type="button" onclick="show(&#39;languageSettings&#39;)"><span>🌐</span>Language Settings</button>
+      <button class="page-shortcut" type="button" onclick="show(&#39;appSecurity&#39;)"><span>🔐</span>App Lock</button>
+      <button class="page-shortcut" type="button" onclick="show(&#39;pinRecovery&#39;)"><span>🛟</span>PIN Recovery</button>
+      <button class="page-shortcut" type="button" onclick="show(&#39;helpSupport&#39;)"><span>❓</span>Help &amp; Support</button>
+      <button class="page-shortcut" type="button" onclick="show(&#39;updateInfo&#39;)"><span>⬆️</span>App Update Info</button>
+    </div>
+  </div>
+</section>
+
+<section id="recentAgreements" class="hidden">
+  <div class="panel"><h2>Recent Agreements</h2><p class="muted">Your latest saved farmer agreements.</p><div id="recent" class="empty">No agreements added yet.</div></div>
+</section>
+
+<section id="agreements" class="hidden">
+  <div class="panel">
+    <h2>New Agreement</h2>
+    <form id="agreementForm">
+      <div class="field"><label>Farmer Name *</label><input name="name" required></div>
+      <div class="grid2"><div class="field"><label>Mobile Number</label><input name="phone" inputmode="tel"></div><div class="field"><label>Village / Address</label><input name="village"></div></div>
+      <div class="grid2"><div class="field"><label>Witness Name</label><input name="witness"></div><div class="field"><label>Number of Trees</label><input name="trees" type="number" min="0"></div></div>
+      <div class="grid2"><div class="field"><label>Agreement Period (Years)</label><input name="years" type="number" min="0"></div><div class="field"><label>Payment Mode</label><select name="paymentMode"><option value="Cash">Cash</option><option value="PhonePe">PhonePe</option></select></div></div>
+      <div class="grid2"><div class="field"><label>Agreement Date *</label><input name="date" type="date" required></div><div class="field"><label>Expiry Date *</label><input name="expiry" type="date" required></div></div>
+      <div class="grid2"><div class="field"><label>Total Amount (₹) *</label><input name="total" type="number" min="0" step="0.01" required></div><div class="field"><label>Advance Amount (₹)</label><input name="advance" type="number" min="0" step="0.01" value="0"></div></div>
+      <div class="field"><label>Notes / Terms</label><textarea name="notes" rows="2"></textarea></div>
+      <p class="muted">Remaining balance: <b id="previewBalance">₹0</b></p>
+      <button class="btn" type="submit">Save Agreement</button>
+      <button class="btn alt" type="button" onclick="resetAgreement()">Clear</button>
+    </form>
+  </div>
+  <div class="panel"><h2>Saved Agreements</h2><div id="agreementList" class="empty">No agreements yet.</div></div>
+</section>
+
+<section id="labour" class="hidden">
+  <div class="panel">
+    <h2>Labour Advance</h2>
+    <form id="labourForm">
+      <div class="field"><label>Labour Name *</label><input name="name" required></div>
+      <div class="grid2"><div class="field"><label>Date *</label><input name="date" type="date" required></div><div class="field"><label>Amount (₹) *</label><input name="amount" type="number" min="1" required></div></div>
+      <div class="field"><label>Remarks</label><input name="remarks"></div>
+      <button class="btn">Save Record</button>
+    </form>
+    <h3>Labour Advance Records</h3>
+    <div id="labourList" class="empty">No records yet.</div>
+  </div>
+</section>
+
+<section id="farmer" class="hidden">
+  <div class="panel">
+    <h2>Farmer Advance</h2>
+    <form id="farmerForm">
+      <div class="field"><label>Farmer Name *</label><input name="name" required></div>
+      <div class="grid2"><div class="field"><label>Date *</label><input name="date" type="date" required></div><div class="field"><label>Amount (₹) *</label><input name="amount" type="number" min="1" required></div></div>
+      <div class="field"><label>Remarks</label><input name="remarks"></div>
+      <button class="btn">Save Record</button>
+    </form>
+    <h3>Farmer Advance Records</h3>
+    <div id="farmerList" class="empty">No records yet.</div>
+  </div>
+</section>
+
+<section id="reports" class="hidden">
+  <div class="panel">
+    <h2>Account Summary</h2>
+    <div id="summary"></div>
+    <div class="actions" style="margin-top:12px">
+      <button class="btn alt" onclick="exportData()">Download Backup (JSON)</button>
+      <label class="btn alt" for="restoreFile">Restore Backup</label>
+      <input id="restoreFile" class="hidden" type="file" accept="application/json">
+    </div>
+  </div>
+</section>
+
+<section id="lists" class="hidden">
+  <div class="panel">
+    <h2>Separate Lists</h2>
+    <p class="muted">Your saved records are shown separately by category.</p>
+    <h3>Agreement List</h3><div id="allAgreementList" class="empty">No agreements yet.</div>
+    <h3>Farmer Advance List</h3><div id="allFarmerList" class="empty">No records yet.</div>
+    <h3>Labour Advance List</h3><div id="allLabourList" class="empty">No records yet.</div>
+  </div>
+</section>
+
+<section id="advance" class="hidden">
+  <div class="panel">
+    <h2>Advance Given</h2>
+    <form id="advanceForm">
+      <div class="field"><label>Farmer Name *</label><input name="name" required></div>
+      <div class="grid2"><div class="field"><label>Amount (₹) *</label><input name="amount" type="number" min="1" step="0.01" required></div><div class="field"><label>Date *</label><input name="date" type="date" required></div></div>
+      <button class="btn" type="submit">Save Advance</button>
+    </form>
+  </div>
+  <div class="panel">
+    <h2>Farmer Profiles</h2>
+    <p class="muted">Select a farmer to add coconut cutting entries and view their history.</p>
+    <div id="advanceProfiles" class="empty">No advance records yet.</div>
+  </div>
+  <div class="panel hidden" id="farmerProfilePanel">
+    <button class="btn alt" type="button" onclick="closeFarmerProfile()">← Back to Farmers</button>
+    <h2 id="profileTitle" style="margin-top:10px">Farmer Profile</h2>
+    <div id="profileAdvanceInfo"></div>
+    <h3>Coconut Cutting Entry</h3>
+    <form id="cuttingForm">
+      <input type="hidden" name="farmer">
+      <div class="grid2"><div class="field"><label>Coconut Count *</label><input name="count" type="number" min="1" required></div><div class="field"><label>Cutting Date *</label><input name="date" type="date" required></div></div>
+      <button class="btn" type="submit">Save Cutting Entry</button>
+    </form>
+    <h3>Coconut Cutting History</h3>
+    <div id="cuttingHistory" class="empty">No cutting entries yet.</div>
+  </div>
+</section>
+
+<section id="farmerSearch" class="hidden">
+  <div class="panel">
+    <h2>Farmer Search</h2>
+    <div class="field"><label>Search by farmer name, mobile or village</label><input id="farmerSearchInput" placeholder="Type name / mobile / village" oninput="renderFarmerSearch()"></div>
+    <div id="farmerSearchResults" class="empty">Search for a farmer to see agreements and advances.</div>
+  </div>
+</section>
+
+<section id="paymentHistory" class="hidden">
+  <div class="panel"><h2>Payment History</h2><p class="muted">Agreement advances and farmer advance entries.</p><div id="paymentHistoryList" class="empty">No payment records yet.</div></div>
+</section>
+
+<section id="appSecurity" class="hidden">
+  <div class="panel">
+    <h2>App Lock – Fingerprint</h2>
+    <p class="muted">Fingerprint unlock must be enabled through the Android APK&#39;s native biometric setting.</p>
+    <div id="biometricStatus" class="notice">Checking Android biometric support…</div>
+    <button class="btn" type="button" onclick="requestBiometricSetup()">Enable Fingerprint Lock</button>
+  </div>
+</section>
+
+<section id="stock" class="hidden">
+  <div class="page-head"><div class="ico">🥥</div><div><h2>Coconut Stock</h2><p>Recorded coconut cutting entries</p></div></div>
+  <div class="stats" style="grid-template-columns:1fr 1fr">
+    <div class="stat"><small>Total recorded coconuts</small><strong id="stockTotal">0</strong></div>
+    <div class="stat"><small>Cutting entries</small><strong id="stockEntries">0</strong></div>
+  </div>
+  <div class="panel">
+    <h2>Stock / Cutting History</h2>
+    <div id="stockHistory" class="empty">No coconut cutting entries yet.</div>
+    <button class="btn" onclick="show(&#39;advance&#39;)">Add Cutting Entry</button>
+  </div>
+</section>
+
+<section id="professionalBill" class="hidden">
+  <div class="page-head"><div class="ico">🧾</div><div><h2>Professional Bills</h2><p>Preview and share saved farmer agreement bills</p></div></div>
+  <div class="panel"><h2>Saved Agreement Bills</h2><div id="professionalBillList" class="empty">No bills yet. Save an agreement first.</div></div>
+</section>
+
+<section id="backup" class="hidden">
+  <div class="page-head"><div class="ico">☁️</div><div><h2>Automatic Backup</h2><p>On-device backup snapshots</p></div></div>
+  <div class="panel">
+    <h2>Backup Status</h2>
+    <div id="backupStatus" class="notice">Automatic local backup is enabled after saved changes.</div>
+    <div class="row"><span>Saved backup copies</span><b id="backupCount">0</b></div>
+    <p class="muted">Download a JSON backup before changing phones or reinstalling the app.</p>
+    <div class="actions">
+      <button class="btn" onclick="exportData()">Download Backup Now</button>
+      <label class="btn alt" for="restoreFile3">Restore Backup</label>
+      <input id="restoreFile3" class="hidden" type="file" accept="application/json">
+    </div>
+  </div>
+</section>
+
+<section id="deleted" class="hidden">
+  <div class="panel">
+    <h2>🗑️ Deleted Records</h2>
+    <p class="muted">Records removed from active lists are kept here.</p>
+    <h3>Deleted Agreements</h3><div id="deletedAgreements" class="empty">No deleted agreements.</div>
+    <h3>Deleted Farmer Advances</h3><div id="deletedFarmerAdvances" class="empty">No deleted farmer advances.</div>
+    <h3>Other Deleted Records</h3><div id="deletedOthers" class="empty">No other deleted records.</div>
+  </div>
+</section>
+
+<section id="settings" class="hidden">
+  <div class="panel">
+    <h2>Settings &amp; Backup</h2>
+    <p class="muted">Records are saved on this device with automatic local snapshots (last 7).</p>
+    <div class="actions">
+      <button class="btn alt" onclick="exportData()">Download Backup</button>
+      <label class="btn alt" for="restoreFile2">Restore Backup</label>
+      <input id="restoreFile2" class="hidden" type="file" accept="application/json">
+      <button class="btn red" onclick="clearAll()">Delete All App Data</button>
+    </div>
+  </div>
+</section>
+
+<section id="businessProfile" class="hidden">
+  <div class="panel">
+    <h2>Business Profile</h2>
+    <form id="businessProfileForm">
+      <div class="field"><label>Business Name</label><input name="businessName" value="Coconut Traders – Shindogi"></div>
+      <div class="field"><label>Owner Name</label><input name="ownerName" value="Vittal K. Yakkeri"></div>
+      <div class="grid2">
+        <div class="field"><label>Mobile Number</label><input name="mobile" inputmode="tel" value="9741821150" placeholder="Enter mobile"></div>
+        <div class="field"><label>Village / Address</label><input name="address" value="Shindogi"></div>
+      </div>
+      <button class="btn" type="submit">Save Profile</button>
+    </form>
+    <p class="muted">Profile details are automatically used in the header, Agreement Bills, and PDFs.</p>
+  </div>
+</section>
+
+<section id="documentGallery" class="hidden">
+  <div class="panel">
+    <h2>Document Gallery</h2>
+    <p class="muted">ನೀವು ಉಳಿಸಿದ Farmer Agreement ಬಿಲ್‌ಗಳ Photo ಮತ್ತು PDF ಇಲ್ಲಿ ಸಿಗುತ್ತವೆ.</p>
+    <div class="field"><label>Search farmer / bill number</label><input id="gallerySearch" placeholder="ಹೆಸರು ಅಥವಾ Bill No ಹುಡುಕಿ" oninput="renderDocumentGallery()"></div>
+    <div id="documentGalleryList" class="empty">No saved documents yet.</div>
+  </div>
+</section>
+
+<section id="pinRecovery" class="hidden">
+  <div class="panel">
+    <h2>PIN Recovery Help</h2>
+    <p class="notice">ಈ HTML ಆವೃತ್ತಿಯಲ್ಲಿ ಪ್ರತ್ಯೇಕ App PIN ಇನ್ನೂ ಸಕ್ರಿಯವಾಗಿಲ್ಲ. ಆದ್ದರಿಂದ ಇಲ್ಲಿ PIN ಬದಲಾಯಿಸುವ ಅಥವಾ reset ಮಾಡುವ ಬಟನ್ ಇಲ್ಲ.</p>
+    <p>ಆಪ್ uninstall ಮಾಡುವ ಮೊದಲು JSON Backup ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ.</p>
+    <button class="btn alt" onclick="show(&#39;dataExport&#39;)">Open Data Backup</button>
+  </div>
+</section>
+
+<section id="updateInfo" class="hidden">
+  <div class="panel">
+    <h2>App Update Info</h2>
+    <div class="row"><span>App</span><b>Coconut Traders – Shindogi</b></div>
+    <div class="row"><span>Installed package version</span><b>1.2.0</b></div>
+    <div class="row"><span>Update method</span><b>APKForge rebuild</b></div>
+  </div>
+</section>
+
+<section id="dataExport" class="hidden">
+  <div class="panel">
+    <h2>Data Export</h2>
+    <p class="muted">Export saved records for Excel/Sheets, or print a PDF report.</p>
+    <div class="actions">
+      <button class="btn" onclick="exportCsv()">Export Excel-compatible CSV</button>
+      <button class="btn alt" onclick="exportData()">Export Full Backup (JSON)</button>
+      <button class="btn alt" onclick="printSummaryReport()">Print / Save PDF Report</button>
+    </div>
+  </div>
+</section>
+
+<section id="helpSupport" class="hidden">
+  <div class="panel">
+    <h2>Help &amp; Support</h2>
+    <ol>
+      <li>Add a farmer agreement and save it.</li>
+      <li>Open Saved Agreements or Bills to share bill photo or PDF on WhatsApp.</li>
+      <li>Use Farmer Search and Payment History to find records quickly.</li>
+      <li>Download a JSON backup regularly before changing phones.</li>
+    </ol>
+  </div>
+</section>
+
+<section id="languageSettings" class="hidden">
+  <div class="panel">
+    <h2>Language Settings</h2>
+    <p class="muted">Choose the preferred language for app labels and navigation.</p>
+    <div class="field">
+      <label>App Language</label>
+      <select id="appLanguage" onchange="setAppLanguage(this.value)">
+        <option value="en">English</option>
+        <option value="kn">ಕನ್ನಡ (Kannada)</option>
+      </select>
+    </div>
+    <div id="languageStatus" class="notice">English selected.</div>
+  </div>
+</section>
+
+</main>
+
+<nav class="nav">
+  <button class="active" data-page="home" onclick="show(&#39;home&#39;)"><span class="ni"><svg class="svg-i sm" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg></span><span class="nl" data-i18n="navHome">Home</span></button>
+  <button data-page="agreements" onclick="show(&#39;agreements&#39;)"><span class="ni"><svg class="svg-i sm" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg></span><span class="nl" data-i18n="navAgreements">Agreements</span></button>
+  <button data-page="advance" onclick="show(&#39;advance&#39;)"><span class="ni"><svg class="svg-i sm" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"></rect><circle cx="12" cy="12" r="2"></circle></svg></span><span class="nl" data-i18n="navAdvance">Advance</span></button>
+  <button data-page="professionalBill" onclick="show(&#39;professionalBill&#39;)"><span class="ni"><svg class="svg-i sm" viewBox="0 0 24 24"><path d="M4 2v20l3-2 3 2 2-2 2 2 3-2 3 2V2H4z"></path><line x1="8" y1="8" x2="16" y2="8"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg></span><span class="nl" data-i18n="navBills">Bills</span></button>
+  <button data-page="moreTools" onclick="show(&#39;moreTools&#39;)"><span class="ni"><svg class="svg-i sm" viewBox="0 0 24 24"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></span><span class="nl" data-i18n="navMore">More</span></button>
+</nav>
+
+<script>
+const KEY = 'coconutTradersDataV1';
+const PROFILE_KEY = 'coconutTradersBusinessProfileV1';
+const NOTIFY_SENT_KEY = 'coconutTradersExpiryNotificationsSentV1';
+
+let db = JSON.parse(localStorage.getItem(KEY) || '{"agreements":[],"labour":[],"farmer":[]}');
+db.advances = db.advances || [];
+db.cutting = db.cutting || [];
+db.deleted = db.deleted || [];
+
+const money = n => '₹' + Number(n || 0).toLocaleString('en-IN', { maximumFractionDigits: 2 });
+function formatDate(v) {
+  if (!v) return '-';
+  const m = String(v).match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  return m ? `${m[3]}/${m[2]}/${m[1]}` : String(v);
+}
+function esc(s) {
+  return String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+}
+function formObj(f) { return Object.fromEntries(new FormData(f).entries()); }
+
+function getBusinessProfile() {
+  let def = { businessName: 'Coconut Traders – Shindogi', ownerName: 'Vittal K. Yakkeri', mobile: '9741821150', address: 'Shindogi' };
+  try {
+    let saved = JSON.parse(localStorage.getItem(PROFILE_KEY) || '{}');
+    return {
+      businessName: saved.businessName || def.businessName,
+      ownerName: saved.ownerName || def.ownerName,
+      mobile: saved.mobile || def.mobile,
+      address: saved.address || def.address
+    };
+  } catch (e) { return def; }
+}
+
+function applyBusinessProfileToHeader() {
+  const p = getBusinessProfile();
+  const bn = document.getElementById('hdrBusinessName');
+  const ad = document.getElementById('hdrAddress');
+  const ow = document.getElementById('hdrOwnerName');
+  if (bn) bn.textContent = p.businessName.split('–')[0].trim() || 'Coconut Traders';
+  if (ad) ad.textContent = '⌖ ' + p.address;
+  if (ow) ow.textContent = p.ownerName;
+}
+
+function loadBusinessProfile() {
+  const p = getBusinessProfile();
+  const f = document.getElementById('businessProfileForm');
+  if (!f) return;
+  Object.keys(p).forEach(k => { if (f.elements[k]) f.elements[k].value = p[k]; });
+}
+
+document.getElementById('businessProfileForm').addEventListener('submit', e => {
+  e.preventDefault();
+  localStorage.setItem(PROFILE_KEY, JSON.stringify(formObj(e.currentTarget)));
+  applyBusinessProfileToHeader();
+  alert('Business profile saved and synced to bills.');
+});
+
+function ensureBillNumbers() {
+  db.agreements = db.agreements || [];
+  db.deleted = db.deleted || [];
+  let all = [...db.agreements, ...db.deleted.filter(x => x.deletedType === 'agreements')].sort((a, b) => (Number(a.id) || 0) - (Number(b.id) || 0));
+  let max = 0;
+  all.forEach(a => { const n = String(a.billNo || '').match(/^\d+$/); if (n) max = Math.max(max, Number(n[0])); });
+  all.forEach(a => { if (!/^\d+$/.test(String(a.billNo || ''))) { max++; a.billNo = String(max); } });
+  db.nextBillNumber = Math.max(Number(db.nextBillNumber) || 1, max + 1);
+}
+ensureBillNumbers();
+
+function save() {
+  localStorage.setItem(KEY, JSON.stringify(db));
+  try {
+    let h = JSON.parse(localStorage.getItem('coconutTradersAutoBackupsV1') || '[]');
+    h.unshift({ savedAt: new Date().toISOString(), data: JSON.parse(JSON.stringify(db)) });
+    localStorage.setItem('coconutTradersAutoBackupsV1', JSON.stringify(h.slice(0, 7)));
+  } catch (e) {}
+  render();
+  renderDocumentGallery();
+}
+
+let currentPage = 'home';
+function show(id, fromPop = false) {
+  const target = document.getElementById(id);
+  if (!target) return;
+  if (!fromPop && id !== currentPage) {
+    try { history.pushState({ ctPage: id }, '', '#' + id); } catch (e) {}
+  }
+  currentPage = id;
+  document.querySelectorAll('main > section').forEach(s => s.classList.add('hidden'));
+  target.classList.remove('hidden');
+  document.querySelectorAll('.nav button').forEach(b => b.classList.toggle('active', b.dataset.page === id));
+  if (id === 'documentGallery') renderDocumentGallery();
+  if (id === 'businessProfile') loadBusinessProfile();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  render();
+}
+
+window.addEventListener('popstate', () => {
+  if (currentPage !== 'home') show('home', true);
+});
+
+function resetAgreement() {
+  document.getElementById('agreementForm').reset();
+  document.getElementById('previewBalance').textContent = '₹0';
+}
+
+document.getElementById('agreementForm').addEventListener('input', e => {
+  const f = e.currentTarget;
+  document.getElementById('previewBalance').textContent = money((+f.total.value || 0) - (+f.advance.value || 0));
+});
+
+document.getElementById('agreementForm').onsubmit = e => {
+  e.preventDefault();
+  const x = formObj(e.currentTarget);
+  x.id = Date.now();
+  x.billNo = String(db.nextBillNumber || 1);
+  db.nextBillNumber = (Number(db.nextBillNumber) || 1) + 1;
+  x.total = +x.total;
+  x.advance = +x.advance || 0;
+  x.balance = x.total - x.advance;
+  db.agreements.unshift(x);
+  save();
+  resetAgreement();
+  alert('Agreement saved.');
+};
+
+['labour', 'farmer'].forEach(type => {
+  document.getElementById(type + 'Form').onsubmit = e => {
+    e.preventDefault();
+    const x = formObj(e.currentTarget);
+    x.id = Date.now();
+    x.amount = +x.amount;
+    db[type].unshift(x);
+    save();
+    e.currentTarget.reset();
+    alert('Record saved.');
+  };
+});
+
+function remove(type, id) {
+  if (confirm('Move this record to Deleted Records?')) {
+    const item = db[type].find(x => x.id === id);
+    if (item) {
+      db.deleted.unshift({ ...item, deletedType: type, deletedAt: new Date().toISOString() });
+      db[type] = db[type].filter(x => x.id !== id);
+      save();
+    }
+  }
+}
+
+function agreementCard(a) {
+  return `<div class="row"><div><b>${esc(a.name)}</b><div class="muted">Expiry: ${esc(formatDate(a.expiry))} · ${a.trees || 0} trees</div><div class="small">Total ${money(a.total)} · Advance ${money(a.advance)} · Balance ${money(a.balance)}</div><div class="actions"><button class="btn" onclick="shareAgreement(${a.id})">WhatsApp</button><button class="btn alt" onclick="shareBillPhoto(${a.id})">Photo</button><button class="btn alt" onclick="shareAgreementPdf(${a.id})">PDF</button><button class="btn red" onclick="remove('agreements',${a.id})">Delete</button></div></div><span class="pill">#${esc(a.billNo || '1')}</span></div>`;
+}
+function recordCard(x, type) {
+  return `<div class="row"><div><b>${esc(x.name)}</b><div class="muted">${esc(formatDate(x.date))} · ${esc(x.remarks || '')}</div><div class="amount">${money(x.amount)}</div></div><button class="btn red" onclick="remove('${type}',${x.id})">Delete</button></div>`;
+}
+
+function daysUntil(dateString) {
+  if (!dateString) return NaN;
+  const p = String(dateString).split('-').map(Number);
+  if (p.length !== 3 || p.some(Number.isNaN)) return NaN;
+  const target = Date.UTC(p[0], p[1] - 1, p[2]);
+  const now = new Date();
+  const current = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+  return Math.round((target - current) / 86400000);
+}
+
+function toggleNotifications() {
+  const p = document.getElementById('notificationPop'), b = document.querySelector('.bell-wrap .bell');
+  const open = !p.classList.contains('open');
+  p.classList.toggle('open', open);
+  b.setAttribute('aria-expanded', String(open));
+  if (open) renderNotificationItems();
+}
+
+function renderNotificationItems() {
+  const soon = db.agreements.map(a => ({ ...a, daysLeft: daysUntil(a.expiry) })).filter(a => a.daysLeft >= 0 && a.daysLeft <= 15).sort((a, b) => a.daysLeft - b.daysLeft);
+  const list = document.getElementById('notificationItems'), count = document.getElementById('bellCount');
+  if (!list || !count) return;
+  count.textContent = soon.length;
+  count.classList.toggle('show', soon.length > 0);
+  list.className = soon.length ? '' : 'notification-empty';
+  list.innerHTML = soon.length ? soon.map(a => `<div class="notification-item"><b>${esc(a.name || 'Farmer')}</b><small>Expiry: ${esc(formatDate(a.expiry))} · ${a.daysLeft === 0 ? 'Expires today' : a.daysLeft + ' days left'}</small></div>`).join('') : 'No agreements expiring in the next 15 days.';
+}
+
+async function enableExpiryNotifications() {
+  if (!('Notification' in window)) { alert('Notifications not supported on this device.'); return; }
+  const perm = await Notification.requestPermission();
+  if (perm === 'granted') alert('Notifications enabled.');
+}
+
+function render() {
+  const total = db.agreements.reduce((s, a) => s + (+a.total || 0), 0);
+  const adv = db.advances.reduce((s, a) => s + (+a.amount || 0), 0) + db.agreements.reduce((s, a) => s + (+a.advance || 0), 0);
+  const bal = total - db.agreements.reduce((s, a) => s + (+a.advance || 0), 0);
+  const coconutTotal = db.cutting.reduce((s, x) => s + (+x.count || 0), 0);
+
+  document.getElementById('sAgreements').textContent = db.agreements.length;
+  document.getElementById('sFarmers').textContent = new Set([...db.agreements.map(a => a.name), ...db.advances.map(a => a.name)].map(n => String(n || '').toLowerCase())).size;
+  document.getElementById('sCoconuts').textContent = coconutTotal.toLocaleString('en-IN');
+  document.getElementById('sAdvance').textContent = money(adv);
+
+  document.getElementById('recent').innerHTML = db.agreements.length ? db.agreements.slice(0, 3).map(agreementCard).join('') : 'No agreements added yet.';
+  const activity = [
+    ...db.agreements.map(x => ({ id: x.id, icon: '📄', title: 'Agreement Added', detail: 'Farmer: ' + x.name + ' · ' + money(x.total), date: formatDate(x.date) })),
+    ...db.advances.map(x => ({ id: x.id, icon: '👨‍🌾', title: 'Farmer Advance', detail: 'Farmer: ' + x.name + ' · ' + money(x.amount), date: formatDate(x.date) })),
+    ...db.cutting.map(x => ({ id: x.id, icon: '🥥', title: 'Coconut Cutting', detail: 'Farmer: ' + x.farmer + ' · ' + Number(x.count || 0).toLocaleString('en-IN') + ' coconuts', date: formatDate(x.date) })),
+    ...db.labour.map(x => ({ id: x.id, icon: '👷', title: 'Labour Advance', detail: 'Labour: ' + x.name + ' · ' + money(x.amount), date: formatDate(x.date) }))
+  ].sort((a, b) => (+b.id || 0) - (+a.id || 0)).slice(0, 4);
+
+  document.getElementById('recentActivity').innerHTML = activity.length
+    ? activity.map(x => `<div class="activity-item"><div class="activity-symbol">${x.icon}</div><div class="activity-copy"><b>${esc(x.title)}</b><small>${esc(x.detail)}</small></div><span class="activity-date">${esc(x.date)}</span></div>`).join('')
+    : 'No recent activity yet.';
+
+  document.getElementById('agreementList').innerHTML = db.agreements.length ? db.agreements.map(agreementCard).join('') : 'No agreements yet.';
+  document.getElementById('labourList').innerHTML = db.labour.length ? db.labour.map(x => recordCard(x, 'labour')).join('') : 'No records yet.';
+  document.getElementById('farmerList').innerHTML = db.farmer.length ? db.farmer.map(x => recordCard(x, 'farmer')).join('') : 'No records yet.';
+  document.getElementById('allAgreementList').innerHTML = db.agreements.length ? db.agreements.map(agreementCard).join('') : 'No agreements yet.';
+  document.getElementById('allFarmerList').innerHTML = db.farmer.length ? db.farmer.map(x => recordCard(x, 'farmer')).join('') : 'No records yet.';
+  document.getElementById('allLabourList').innerHTML = db.labour.length ? db.labour.map(x => recordCard(x, 'labour')).join('') : 'No records yet.';
+  renderDeleted();
+
+  const names = [...new Set(db.advances.map(x => x.name))];
+  document.getElementById('advanceProfiles').innerHTML = names.length
+    ? names.map(n => {
+        const xs = db.advances.filter(x => x.name === n), sum = xs.reduce((s, x) => s + (+x.amount || 0), 0), cuts = db.cutting.filter(x => x.farmer === n).length;
+        return `<div class="row"><div><b>${esc(n)}</b><div class="muted">Advance: ${money(sum)} · Cutting entries: ${cuts}</div></div><button class="btn" onclick="openFarmerProfile(${JSON.stringify(n).replace(/"/g, '&quot;')})">Open</button></div>`;
+      }).join('')
+    : 'No advance records yet.';
+
+  document.getElementById('summary').innerHTML = `
+    <div class="row"><span>Agreement Total</span><b>${money(total)}</b></div>
+    <div class="row"><span>Agreement Advance</span><b>${money(adv)}</b></div>
+    <div class="row"><span>Agreement Balance</span><b>${money(bal)}</b></div>
+    <div class="row"><span>Farmer Advances</span><b>${money(db.farmer.reduce((s, x) => s + x.amount, 0))}</b></div>
+    <div class="row"><span>Labour Advances</span><b>${money(db.labour.reduce((s, x) => s + x.amount, 0))}</b></div>`;
+
+  renderNotificationItems();
+  renderPaymentHistory();
+  renderNewPages();
+}
+
+function renderNewPages() {
+  const cuts = db.cutting || [];
+  const total = cuts.reduce((n, x) => n + (Number(x.count) || 0), 0);
+  document.getElementById('stockTotal').textContent = total.toLocaleString('en-IN');
+  document.getElementById('stockEntries').textContent = cuts.length;
+  document.getElementById('stockHistory').innerHTML = cuts.length
+    ? cuts.slice().sort((a, b) => String(b.date || '').localeCompare(String(a.date || ''))).map(x => `<div class="row"><div><b>${esc(x.farmer || 'Farmer')}</b><div class="muted">${esc(formatDate(x.date))}</div></div><b>${Number(x.count || 0).toLocaleString('en-IN')} coconuts</b></div>`).join('')
+    : 'No coconut cutting entries yet.';
+
+  document.getElementById('professionalBillList').innerHTML = db.agreements.length
+    ? db.agreements.map(a => `<div class="row"><div><b>${esc(a.name)}</b><div class="muted">Bill #${esc(a.billNo || '-')} · ${esc(formatDate(a.date))}</div><div class="small">Total ${money(a.total)} · Balance ${money(a.balance)}</div></div><div class="actions"><button class="btn alt" onclick="shareBillPhoto(${a.id})">Photo</button><button class="btn alt" onclick="shareAgreementPdf(${a.id})">PDF</button></div></div>`).join('')
+    : 'No bills yet. Save an agreement first.';
+
+  let backups = [];
+  try { backups = JSON.parse(localStorage.getItem('coconutTradersAutoBackupsV1') || '[]'); } catch (e) {}
+  document.getElementById('backupCount').textContent = backups.length;
+  document.getElementById('backupStatus').textContent = `Automatic local backup enabled · ${backups.length} of 7 recent snapshots saved.`;
+}
+
+function makeAgreementCanvas(a) {
+  const p = getBusinessProfile();
+  const c = document.createElement('canvas'); c.width = 1200; c.height = 1696;
+  const x = c.getContext('2d'); x.scale(2, 2);
+  x.fillStyle = '#fff'; x.fillRect(0, 0, 600, 640);
+  x.strokeStyle = '#b8cbbd'; x.strokeRect(18, 18, 564, 604);
+  const t = (v, px, py, z = 11, b = false, col = '#20382c') => { x.fillStyle = col; x.font = (b ? 'bold ' : '') + z + 'px Arial'; x.fillText(String(v ?? '-'), px, py); };
+  const bar = (v, y) => { x.fillStyle = '#14583d'; x.fillRect(28, y, 544, 22); t(v, 36, y + 15, 11, true, '#fff'); };
+  const cell = (l, v, px, py) => { x.fillStyle = '#f5f8f5'; x.fillRect(px, py, 272, 36); x.strokeStyle = '#cbd8ce'; x.strokeRect(px, py, 272, 36); t(l, px + 8, py + 14, 9, true); t(v || '-', px + 8, py + 28, 11); };
+
+  x.fillStyle = '#14583d'; x.fillRect(28, 28, 544, 42);
+  t(p.businessName.toUpperCase(), 48, 55, 19, true, '#fff');
+  t('FARMER AGREEMENT BILL', 205, 88, 13, true, '#14583d');
+  t(`Owner: ${p.ownerName}  |  Mobile: ${p.mobile}  |  ${p.address}`, 65, 108, 9, true);
+  t('Bill Number: ' + (a.billNo || '1'), 36, 135, 10, true);
+  t('Date: ' + formatDate(a.date), 390, 135, 10, true);
+  bar('FARMER DETAILS', 150); cell('Farmer Name', a.name, 28, 176); cell('Mobile Number', a.phone, 300, 176);
+  cell('Village / Address', a.village, 28, 214); cell('Witness Name', a.witness, 300, 214);
+  bar('COCONUT GARDEN DETAILS', 264); cell('Number of Trees', a.trees, 28, 290); cell('Agreement Period (Years)', a.years, 300, 290);
+  cell('Start Date', formatDate(a.date), 28, 328); cell('End Date', formatDate(a.expiry), 300, 328);
+  bar('PAYMENT DETAILS', 378);
+  x.fillStyle = '#fff4cf'; x.fillRect(28, 404, 544, 48); x.strokeStyle = '#d8b94d'; x.lineWidth = 2; x.strokeRect(28, 404, 544, 48);
+  t('TOTAL AMOUNT:', 40, 434, 16, true); t('₹ ' + Number(a.total || 0).toLocaleString('en-IN'), 210, 434, 18, true, '#14583d');
+  cell('Advance Amount', money(a.advance), 28, 460); cell('Balance Amount', money(a.balance), 300, 460);
+  t('Payment Mode: ' + (a.paymentMode || 'Cash'), 38, 515, 11, true);
+  t('THANK YOU', 265, 575, 11, true, '#a58a2c');
+  return c;
+}
+
+function shareAgreement(id) {
+  const a = db.agreements.find(x => x.id === id);
+  if (!a) return;
+  const p = getBusinessProfile();
+  const txt = `${p.businessName.toUpperCase()}\nFARMER AGREEMENT\n\nBill Number: ${a.billNo || '1'}\nFarmer: ${a.name}\nTotal: ${money(a.total)}\nAdvance: ${money(a.advance)}\nBalance: ${money(a.balance)}\nStart: ${formatDate(a.date)} | End: ${formatDate(a.expiry)}`;
+  let phone = (a.phone || '').replace(/\D/g, '');
+  if (phone.length === 10) phone = '91' + phone;
+  if (phone.length >= 10) location.href = 'https://wa.me/' + phone + '?text=' + encodeURIComponent(txt);
+  else if (navigator.share) navigator.share({ title: p.businessName, text: txt }).catch(() => {});
+  else { navigator.clipboard?.writeText(txt); alert('Agreement text copied.'); }
+}
+
+async function shareBillPhoto(id) {
+  const a = db.agreements.find(x => x.id === id);
+  if (!a) return;
+  makeAgreementCanvas(a).toBlob(async blob => {
+    if (!blob) return;
+    const file = new File([blob], (a.billNo || 'Farmer-Agreement') + '.png', { type: 'image/png' });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      try { await navigator.share({ files: [file], title: 'Farmer Agreement Bill' }); return; } catch (e) {}
+    }
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a'); link.href = url; link.download = file.name;
+    document.body.appendChild(link); link.click(); link.remove();
+  }, 'image/png');
+}
+
+async function shareAgreementPdf(id) {
+  const a = db.agreements.find(x => x.id === id);
+  if (!a) return;
+  const canvas = makeAgreementCanvas(a);
+  const jpegBlob = await new Promise(r => canvas.toBlob(r, 'image/jpeg', 0.94));
+  if (!jpegBlob) return;
+  const jpeg = new Uint8Array(await jpegBlob.arrayBuffer());
+  const enc = new TextEncoder(), chunks = [], offsets = [0]; let length = 0;
+  const add = v => { const b = typeof v === 'string' ? enc.encode(v) : v; chunks.push(b); length += b.length; };
+  const obj = (n, body) => { offsets[n] = length; add(n + ' 0 obj\n' + body + '\nendobj\n'); };
+  add('%PDF-1.4\n%âãÏÓ\n');
+  obj(1, '<< /Type /Catalog /Pages 2 0 R >>');
+  obj(2, '<< /Type /Pages /Kids [3 0 R] /Count 1 >>');
+  obj(3, '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 600 848] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>');
+  offsets[4] = length; add('4 0 obj\n<< /Type /XObject /Subtype /Image /Width 1200 /Height 1696 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ' + jpeg.length + ' >>\nstream\n'); add(jpeg); add('\nendstream\nendobj\n');
+  const stream = 'q\n600 0 0 848 0 0 cm\n/Im0 Do\nQ\n';
+  obj(5, '<< /Length ' + enc.encode(stream).length + ' >>\nstream\n' + stream + 'endstream');
+  const xref = length; add('xref\n0 6\n0000000000 65535 f \n');
+  for (let i = 1; i <= 5; i++) add(String(offsets[i]).padStart(10, '0') + ' 00000 n \n');
+  add('trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n' + xref + '\n%%EOF');
+  const pdfBlob = new Blob(chunks, { type: 'application/pdf' });
+  const file = new File([pdfBlob], (a.billNo || 'Farmer-Agreement') + '.pdf', { type: 'application/pdf' });
+  if (navigator.canShare && navigator.canShare({ files: [file] })) {
+    try { await navigator.share({ files: [file], title: 'Farmer Agreement PDF' }); return; } catch (e) {}
+  }
+  downloadBlob(pdfBlob, file.name);
+}
+
+function deletedCard(x) {
+  const typeName = x.deletedType === 'agreements' ? 'Agreement' : x.deletedType === 'farmer' ? 'Farmer Advance' : x.deletedType === 'labour' ? 'Labour Advance' : 'Record';
+  const who = x.name || x.farmer || '-';
+  return `<div class="row"><div><b>${esc(who)}</b><div class="muted">${typeName}</div></div><div class="actions"><button class="btn" onclick="restoreDeleted(${x.id})">Restore</button><button class="btn red" onclick="purgeDeleted(${x.id})">Delete</button></div></div>`;
+}
+function renderDeleted() {
+  const all = db.deleted || [];
+  [['agreements', 'deletedAgreements', 'No deleted agreements.'], ['farmer', 'deletedFarmerAdvances', 'No deleted farmer advances.']].forEach(([type, id, empty]) => {
+    const xs = all.filter(x => x.deletedType === type);
+    document.getElementById(id).innerHTML = xs.length ? xs.map(deletedCard).join('') : `<div class="empty">${empty}</div>`;
+  });
+  const other = all.filter(x => !['agreements', 'farmer'].includes(x.deletedType));
+  document.getElementById('deletedOthers').innerHTML = other.length ? other.map(deletedCard).join('') : '<div class="empty">No other deleted records.</div>';
+}
+function restoreDeleted(id) {
+  const item = db.deleted.find(x => x.id === id); if (!item) return;
+  const type = item.deletedType, restored = { ...item }; delete restored.deletedType; delete restored.deletedAt;
+  db[type] = db[type] || []; db[type].unshift(restored);
+  db.deleted = db.deleted.filter(x => !(x.id === id && x.deletedType === type));
+  save();
+}
+function purgeDeleted(id) {
+  if (confirm('Permanently delete this record?')) { db.deleted = db.deleted.filter(x => x.id !== id); save(); }
+}
+
+let activeFarmer = '';
+document.getElementById('advanceForm').onsubmit = e => {
+  e.preventDefault();
+  const x = formObj(e.currentTarget); x.id = Date.now(); x.amount = +x.amount;
+  db.advances.unshift(x); save(); e.currentTarget.reset(); alert('Advance saved.');
+};
+function openFarmerProfile(name) {
+  activeFarmer = name;
+  document.getElementById('farmerProfilePanel').classList.remove('hidden');
+  document.getElementById('profileTitle').textContent = name + ' – Profile';
+  const items = db.advances.filter(x => x.name.toLowerCase() === name.toLowerCase());
+  const total = items.reduce((s, x) => s + (+x.amount || 0), 0);
+  const cutTotal = db.cutting.filter(x => x.farmer.toLowerCase() === name.toLowerCase()).reduce((s, x) => s + (+x.count || 0), 0);
+  document.getElementById('profileAdvanceInfo').innerHTML = `<div class="notice">Total Advance: <b>${money(total)}</b><br>Total Coconuts Cut: <b>${cutTotal.toLocaleString('en-IN')}</b></div>`;
+  document.querySelector('#cuttingForm [name=farmer]').value = name;
+  renderCuttingHistory();
+  document.getElementById('advanceProfiles').classList.add('hidden');
+}
+function closeFarmerProfile() {
+  document.getElementById('farmerProfilePanel').classList.add('hidden');
+  document.getElementById('advanceProfiles').classList.remove('hidden');
+}
+function renderCuttingHistory() {
+  const items = db.cutting.filter(x => x.farmer.toLowerCase() === activeFarmer.toLowerCase());
+  document.getElementById('cuttingHistory').innerHTML = items.length
+    ? items.map(x => `<div class="row"><div><b>${esc(x.count)} coconuts</b><div class="muted">${esc(formatDate(x.date))}</div></div><button class="btn red" onclick="deleteCutting(${x.id})">Delete</button></div>`).join('')
+    : 'No cutting entries yet.';
+}
+document.getElementById('cuttingForm').onsubmit = e => {
+  e.preventDefault();
+  const x = formObj(e.currentTarget); x.id = Date.now(); x.count = +x.count;
+  db.cutting.unshift(x); save(); e.currentTarget.reset();
+  document.querySelector('#cuttingForm [name=farmer]').value = activeFarmer;
+  renderCuttingHistory();
+};
+function deleteCutting(id) {
+  if (confirm('Delete this cutting entry?')) { db.cutting = db.cutting.filter(x => x.id !== id); save(); renderCuttingHistory(); }
+}
+
+function renderFarmerSearch() {
+  const q = (document.getElementById('farmerSearchInput')?.value || '').trim().toLowerCase();
+  const out = document.getElementById('farmerSearchResults');
+  if (!q) { out.textContent = 'Search for a farmer to see agreements and advances.'; return; }
+  const rows = [];
+  db.agreements.forEach(a => { if ([a.name, a.phone, a.village].some(v => String(v || '').toLowerCase().includes(q))) rows.push({ kind: 'Agreement', name: a.name, date: a.date, amount: a.total, detail: 'Bill #' + (a.billNo || '-') }); });
+  [...db.advances, ...db.farmer].forEach(a => { if ([a.name, a.phone, a.village].some(v => String(v || '').toLowerCase().includes(q))) rows.push({ kind: 'Advance', name: a.name, date: a.date, amount: a.amount, detail: a.remarks || 'Farmer advance' }); });
+  out.innerHTML = rows.length ? rows.map(x => `<div class="row"><div><b>${esc(x.name)}</b><div class="muted">${esc(x.kind)} · ${esc(formatDate(x.date))}</div><div class="small">${esc(x.detail)}</div></div><b>${money(x.amount)}</b></div>`).join('') : 'No matching farmer found.';
+}
+
+function renderPaymentHistory() {
+  const out = document.getElementById('paymentHistoryList');
+  const rows = [];
+  db.agreements.filter(a => +a.advance > 0).forEach(a => rows.push({ name: a.name, date: a.date, amount: a.advance, mode: a.paymentMode || 'Cash', kind: 'Agreement advance' }));
+  [...db.advances, ...db.farmer].forEach(a => rows.push({ name: a.name, date: a.date, amount: a.amount, mode: 'Cash', kind: 'Farmer advance' }));
+  rows.sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+  out.innerHTML = rows.length ? rows.map(x => `<div class="row"><div><b>${esc(x.name)}</b><div class="muted">${esc(x.kind)} · ${esc(formatDate(x.date))}</div></div><b>${money(x.amount)}</b></div>`).join('') : 'No payment records yet.';
+}
+
+function renderDocumentGallery() {
+  const el = document.getElementById('documentGalleryList'); if (!el) return;
+  const q = (document.getElementById('gallerySearch')?.value || '').trim().toLowerCase();
+  const xs = db.agreements.filter(a => !q || String(a.name || '').toLowerCase().includes(q) || String(a.billNo || '').toLowerCase().includes(q));
+  el.innerHTML = xs.length ? xs.map(a => `<div class="row"><div><b>${esc(a.name)}</b><div class="muted">Bill #${esc(a.billNo || '-')} · ${esc(formatDate(a.date))}</div></div><div class="actions"><button class="btn alt" onclick="shareBillPhoto(${a.id})">Photo</button><button class="btn" onclick="shareAgreementPdf(${a.id})">PDF</button></div></div>`).join('') : '<div class="empty">No saved documents yet.</div>';
+}
+
+function exportData() { downloadBlob(new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' }), 'coconut-traders-backup.json'); }
+function exportCsv() {
+  const rows = [['Type', 'Bill No', 'Name', 'Mobile', 'Village', 'Date', 'Expiry', 'Trees', 'Total', 'Advance', 'Balance', 'Payment Mode']];
+  (db.agreements || []).forEach(a => rows.push(['Agreement', a.billNo || '', a.name || '', a.phone || '', a.village || '', a.date || '', a.expiry || '', a.trees || '', a.total || 0, a.advance || 0, a.balance || 0, a.paymentMode || '']));
+  [...(db.advances || []), ...(db.farmer || []), ...(db.labour || [])].forEach(a => rows.push(['Payment', '', a.name || '', a.phone || '', a.village || '', a.date || '', '', '', '', a.amount || 0, '', a.paymentMode || '']));
+  const csv = rows.map(r => r.map(x => '"' + String(x ?? '').replace(/"/g, '""') + '"').join(',')).join('\r\n');
+  downloadBlob(new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8' }), 'coconut-traders-export.csv');
+}
+async function downloadBlob(blob, name) {
+  try {
+    const file = new File([blob], name, { type: blob.type || 'application/octet-stream' });
+    if (navigator.canShare && navigator.canShare({ files: [file] }) && navigator.share) {
+      await navigator.share({ files: [file], title: name });
+      return;
+    }
+  } catch (e) { if (e && e.name === 'AbortError') return; }
+  try {
+    const url = URL.createObjectURL(blob), a = document.createElement('a');
+    a.href = url; a.download = name; a.target = '_blank';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 10000);
+  } catch (e) {
+    alert('Download unavailable in this WebView. Enable file download/share in APKForge.');
+  }
+}
+function restore(file) {
+  const r = new FileReader();
+  r.onload = () => {
+    try {
+      const d = JSON.parse(r.result);
+      if (!d.agreements) throw 0;
+      db = d; db.advances = db.advances || []; db.cutting = db.cutting || []; db.deleted = db.deleted || [];
+      ensureBillNumbers(); save(); alert('Backup restored.');
+    } catch (e) { alert('Invalid backup file.'); }
+  };
+  r.readAsText(file);
+}
+['restoreFile', 'restoreFile2', 'restoreFile3'].forEach(id => {
+  const el = document.getElementById(id);
+  if (el) el.onchange = e => e.target.files[0] && restore(e.target.files[0]);
+});
+function clearAll() {
+  if (confirm('Permanently delete all records from this device?')) {
+    db = { agreements: [], labour: [], farmer: [], advances: [], cutting: [], deleted: [] };
+    save();
+  }
+}
+function requestBiometricSetup() {
+  const s = document.getElementById('biometricStatus');
+  if (window.AndroidBiometric?.enable) { window.AndroidBiometric.enable(); s.textContent = 'Fingerprint setup requested.'; }
+  else s.textContent = 'Fingerprint lock requires native Android biometric integration in APKForge.';
+}
+function printSummaryReport() {
+  const w = window.open('', '_blank');
+  if (!w) { alert('Allow pop-ups to print or save the PDF report.'); return; }
+  const p = getBusinessProfile();
+  const rows = (db.agreements || []).map(a => `<tr><td>${esc(a.billNo || '')}</td><td>${esc(a.name)}</td><td>${esc(formatDate(a.date))}</td><td>${money(a.total)}</td><td>${money(a.advance)}</td><td>${money(a.balance)}</td></tr>`).join('');
+  w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>${esc(p.businessName)} Report</title><style>body{font:14px Arial;padding:24px;color:#173629}h1{color:#075b3b}table{width:100%;border-collapse:collapse}td,th{border:1px solid #bbb;padding:8px;text-align:left}@media print{button{display:none}}</style></head><body><h1>${esc(p.businessName)}</h1><h2>Agreement Report</h2><table><tr><th>Bill</th><th>Farmer</th><th>Date</th><th>Total</th><th>Advance</th><th>Balance</th></tr>${rows}</table><p>Generated: ${new Date().toLocaleString()}</p><button onclick="window.print()">Print / Save PDF</button></body></html>`);
+  w.document.close();
+}
+
+/* Full Kannada & English Translation Dictionary */
+const I18N = {
+  en: {
+    welcomeBack: 'Welcome back,', bizMgmt: 'Business Management',
+    statAgreements: 'Agreements', statFarmers: 'Farmers', statCoconuts: 'Total Coconuts', statAdvance: 'Total Advance',
+    quickActions: 'Quick Actions', manageBiz: 'Manage your business',
+    tileAgreements: 'Agreements', tileAdvance: 'Advance & Cutting', tileFarmerAdv: 'Farmer Advance',
+    tileLabourAdv: 'Labour Advance', tileSearch: 'Farmer Search', tilePayments: 'Payment History',
+    tileStock: 'Coconut Stock', tileSummary: 'Account Summary', tileBills: 'Bill Gallery',
+    additionalTools: 'Additional Tools', allTools: 'All Tools →',
+    toolGallery: 'Document Gallery', toolLanguage: 'Language (ಕನ್ನಡ)', toolExport: 'Data Export',
+    toolDeleted: 'Deleted Records', toolBackup: 'Auto Backup', toolLock: 'App Lock',
+    recentActivity: 'Recent Activity', viewAll: 'View All →',
+    navHome: 'Home', navAgreements: 'Agreements', navAdvance: 'Advance', navBills: 'Bills', navMore: 'More'
+  },
+  kn: {
+    welcomeBack: 'ಸ್ವಾಗತ,', bizMgmt: 'ವ್ಯಾಪಾರ ನಿರ್ವಹಣೆ',
+    statAgreements: 'ಒಪ್ಪಂದಗಳು', statFarmers: 'ರೈತರು', statCoconuts: 'ಒಟ್ಟು ತೆಂಗಿನಕಾಯಿ', statAdvance: 'ಒಟ್ಟು ಮುಂಗಡ',
+    quickActions: 'ತ್ವರಿತ ಆಯ್ಕೆಗಳು', manageBiz: 'ವ್ಯಾಪಾರ ನಿರ್ವಹಿಸಿ',
+    tileAgreements: 'ಒಪ್ಪಂದಗಳು', tileAdvance: 'ಮುಂಗಡ & ಕಟಾವು', tileFarmerAdv: 'ರೈತರ ಮುಂಗಡ',
+    tileLabourAdv: 'ಕಾರ್ಮಿಕರ ಮುಂಗಡ', tileSearch: 'ರೈತರ ಹುಡುಕಾಟ', tilePayments: 'ಪಾವತಿ ಇತಿಹಾಸ',
+    tileStock: 'ತೆಂಗಿನಕಾಯಿ ಸ್ಟಾಕ್', tileSummary: 'ಖಾತೆ ಸಾರಾಂಶ', tileBills: 'ಬಿಲ್ ಗ್ಯಾಲರಿ',
+    additionalTools: 'ಹೆಚ್ಚುವರಿ ಸೌಲಭ್ಯಗಳು', allTools: 'ಎಲ್ಲಾ ಆಯ್ಕೆಗಳು →',
+    toolGallery: 'ದಾಖಲೆ ಗ್ಯಾಲರಿ', toolLanguage: 'ಭಾಷೆ (ಕನ್ನಡ)', toolExport: 'ಡೇಟಾ ರಫ್ತು',
+    toolDeleted: 'ಅಳಿಸಿದ ದಾಖಲೆಗಳು', toolBackup: 'ಆಟೋ ಬ್ಯಾಕಪ್', toolLock: 'ಆ್ಯಪ್ ಲಾಕ್',
+    recentActivity: 'ಇತ್ತೀಚಿನ ಚಟುವಟಿಕೆ', viewAll: 'ಎಲ್ಲಾ ನೋಡಿ →',
+    navHome: 'ಮುಖಪುಟ', navAgreements: 'ಒಪ್ಪಂದಗಳು', navAdvance: 'ಮುಂಗಡ', navBills: 'ಬಿಲ್‌ಗಳು', navMore: 'ಇನ್ನಷ್ಟು'
+  }
+};
+
+function setAppLanguage(lang) {
+  lang = lang === 'kn' ? 'kn' : 'en';
+  localStorage.setItem('coconutTradersLanguageV1', lang);
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (I18N[lang][key]) el.textContent = I18N[lang][key];
+  });
+  const status = document.getElementById('languageStatus');
+  if (status) status.textContent = lang === 'kn' ? 'ಕನ್ನಡ ಆಯ್ಕೆ ಮಾಡಲಾಗಿದೆ. ಆ್ಯಪ್ ಲೇಬಲ್‌ಗಳು ಕನ್ನಡಕ್ಕೆ ಬದಲಾಗಿವೆ.' : 'English selected.';
+  const sel = document.getElementById('appLanguage');
+  if (sel) sel.value = lang;
+}
+
+applyBusinessProfileToHeader();
+loadBusinessProfile();
+setAppLanguage(localStorage.getItem('coconutTradersLanguageV1') || 'en');
+render();
+const bioEl = document.getElementById('biometricStatus');
+if (bioEl) bioEl.textContent = window.AndroidBiometric ? 'Android biometric bridge detected.' : 'Fingerprint lock requires native Android biometric integration in APKForge.';
+</script>
+
+
+</body></html>
